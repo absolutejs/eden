@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "fixed",
+					"summary": "Preserve original Error causes in apiError for transport diagnostics while keeping public messages safe",
+					"symbols": [
+						"apiError"
+					]
+				}
+			],
+			"date": "2026-12-03",
+			"version": "0.3.2"
+		},
+		{
+			"changes": [
+				{
+					"kind": "fixed",
 					"summary": "Preserve HTTP status and safe field-level API guidance across admin and member flows; suppress technical server payloads and generic error masking",
 					"symbols": [
 						"ApiError",

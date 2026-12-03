@@ -28,3 +28,12 @@ test('malformed and cyclic inputs are bounded',()=>{
  const value:any={status:422};value.value=value;value.errors=[value];
  expect(()=>{ apiError(value); }).not.toThrow();expect(apiErrorFields({errors:Array(100).fill({path:'amount',message:'must be number'})})).toHaveLength(20);
 });
+
+test('preserves real transport causes without exposing them as public messages or serialized bodies',()=>{
+ const original=new TypeError('Failed to fetch');
+ const error=apiError({status:0,value:original},'Could not load activity.');
+ expect(error.message).toBe('Could not load activity.');expect(error.status).toBe(0);expect(error.cause).toBe(original);
+ expect((error.cause as Error).stack).toBe(original.stack);expect(JSON.stringify(error)).not.toContain('Failed to fetch');
+ const response={message:'password=secret',payload:'submitted'};expect(apiError({status:500,value:response}).cause).toBeUndefined();
+ expect(apiError(original).cause).toBe(original);
+});

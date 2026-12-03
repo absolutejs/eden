@@ -1,4 +1,4 @@
-/** Public-safe errors for API consumers. Never retain submitted values or raw bodies. */
+/** Public-safe messages for API consumers. Original Error causes are diagnostic-only; never retain raw response objects or submitted fields. */
 export type ApiFieldError = { path: string; message: string };
 export type ApiError = Error & { status?: number; code?: string; issues?: ApiFieldError[] };
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -54,7 +54,8 @@ export const apiErrorMessage = (error: unknown, fallback?: string): string => {
  return message ?? safeText(fallback) ?? statusMessage(status);
 };
 export const apiError = (error: unknown, fallback?: string): ApiError => {
- const built:ApiError=new Error(apiErrorMessage(error,fallback));
+ const original=unwrap(error);
+ const built:ApiError=new Error(apiErrorMessage(error,fallback), original instanceof Error ? {cause:original} : undefined);
  const status=apiErrorStatus(error); if(status!==undefined) built.status=status;
  const fields=apiErrorFields(error); if(fields.length) built.issues=fields;
  const body=unwrap(error);
