@@ -1,0 +1,23 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/eden",
+    "category": "http",
+    "tagline": "Handle typed Eden Treaty responses and errors",
+    "description": "Tiny error helpers for @absolutejs Eden Treaty clients. Unwraps Eden's { status, value } failure shape into a real Error that KEEPS the HTTP status, so call sites stop dropping it. Zero dependencies.",
+    "docsUrl": "https://github.com/absolutejs/eden"
+  },
+  "discovery": {
+    "intents": ["handle typed Eden Treaty responses and errors"],
+    "keywords": ["http", "eden"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Import @absolutejs/eden in application code."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": []
+}
