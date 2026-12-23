@@ -54,3 +54,11 @@ consistent with the server contract.
 Zero dependencies; works in the browser and on the server.
 
 Apache-2.0
+
+## Health
+
+`@absolutejs/eden` has no health checks: it runs in the browser, where failures
+belong to the caller. `apiError` turns an Eden failure into an `Error` that
+keeps its HTTP status, and `withResponseDeadline` turns a stalled read into a
+`ResponseDeadlineError`, so React Query or a retry loop can act on them. Report
+them from the browser with `@absolutejs/errors` if you want them on a dashboard.
